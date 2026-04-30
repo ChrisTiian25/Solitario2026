@@ -1,0 +1,202 @@
+﻿<Window x:Class="Solitario2026.SplashScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Solitario Klondike"
+        Width="600" Height="360"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        Topmost="True">
+
+    <Window.Resources>
+        <!-- Fade-in animazione titolo -->
+        <Storyboard x:Key="FadeInStoryboard">
+            <DoubleAnimation Storyboard.TargetName="RootBorder"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0" To="1" Duration="0:0:0.8"
+                             EasingFunction="{x:Null}"/>
+            <DoubleAnimation Storyboard.TargetName="TitleText"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0" To="1" Duration="0:0:1.0"
+                             BeginTime="0:0:0.4"/>
+            <DoubleAnimation Storyboard.TargetName="TitleText"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                             From="30" To="0" Duration="0:0:0.9"
+                             BeginTime="0:0:0.4">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="AuthorText"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0" To="1" Duration="0:0:0.8"
+                             BeginTime="0:0:1.1"/>
+            <DoubleAnimation Storyboard.TargetName="Particle1"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0" To="0.85" Duration="0:0:0.5"
+                             BeginTime="0:0:0.6"/>
+            <DoubleAnimation Storyboard.TargetName="Particle2"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0" To="0.75" Duration="0:0:0.5"
+                             BeginTime="0:0:0.8"/>
+            <DoubleAnimation Storyboard.TargetName="Particle3"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0" To="0.65" Duration="0:0:0.5"
+                             BeginTime="0:0:0.9"/>
+            <DoubleAnimation Storyboard.TargetName="Particle4"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0" To="0.80" Duration="0:0:0.5"
+                             BeginTime="0:0:0.7"/>
+        </Storyboard>
+
+        <!-- Fade-out animazione uscita -->
+        <Storyboard x:Key="FadeOutStoryboard" Completed="FadeOut_Completed">
+            <DoubleAnimation Storyboard.TargetName="RootBorder"
+                             Storyboard.TargetProperty="Opacity"
+                             From="1" To="0" Duration="0:0:0.7">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseIn"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </Window.Resources>
+
+    <!-- Sfondo verde feltro con angoli arrotondati -->
+    <Border x:Name="RootBorder"
+            CornerRadius="18"
+            Opacity="0"
+            ClipToBounds="True">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#1B7A3E" Offset="0"/>
+                <GradientStop Color="#0d460d" Offset="0.5"/>
+                <GradientStop Color="#1B7A3E" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid>
+            <!-- Particelle decorative (semi carte) in rosso acceso -->
+
+            <!-- Cuore in alto a sinistra -->
+            <TextBlock x:Name="Particle1"
+                       Text="♥" FontSize="52" Opacity="0"
+                       Foreground="#E8192C"
+                       HorizontalAlignment="Left" VerticalAlignment="Top"
+                       Margin="28,22,0,0"
+                       RenderTransformOrigin="0.5,0.5">
+                <TextBlock.RenderTransform>
+                    <RotateTransform Angle="-18"/>
+                </TextBlock.RenderTransform>
+            </TextBlock>
+
+            <!-- Quadro in basso a destra -->
+            <TextBlock x:Name="Particle2"
+                       Text="♦" FontSize="44" Opacity="0"
+                       Foreground="#E8192C"
+                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                       Margin="0,18,36,0"
+                       RenderTransformOrigin="0.5,0.5">
+                <TextBlock.RenderTransform>
+                    <RotateTransform Angle="14"/>
+                </TextBlock.RenderTransform>
+            </TextBlock>
+
+            <!-- Fiore in basso a sinistra -->
+            <TextBlock x:Name="Particle3"
+                       Text="♣" FontSize="48" Opacity="0"
+                       Foreground="#F5F5F5"
+                       HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                       Margin="40,0,0,22"
+                       RenderTransformOrigin="0.5,0.5">
+                <TextBlock.RenderTransform>
+                    <RotateTransform Angle="20"/>
+                </TextBlock.RenderTransform>
+            </TextBlock>
+
+            <!-- Picche in alto a destra -->
+            <TextBlock x:Name="Particle4"
+                       Text="♠" FontSize="50" Opacity="0"
+                       Foreground="#F5F5F5"
+                       HorizontalAlignment="Right" VerticalAlignment="Top"
+                       Margin="0,0,30,18"
+                       RenderTransformOrigin="0.5,0.5">
+                <TextBlock.RenderTransform>
+                    <RotateTransform Angle="-12"/>
+                </TextBlock.RenderTransform>
+            </TextBlock>
+
+            <!-- Contenuto centrale -->
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                <!-- Titolo principale -->
+                <TextBlock x:Name="TitleText"
+                       Text="SOLITARIO KLONDIKE"
+                       Opacity="0"
+                       FontSize="40"
+                       FontWeight="Black"
+                       FontFamily="Cooper Black"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center">  
+                    <TextBlock.RenderTransform>
+                        <TranslateTransform Y="0"/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+
+                <!-- Linea decorativa -->
+                <Rectangle Height="3" Width="320" Margin="0,14,0,14"
+                           HorizontalAlignment="Center">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="Transparent" Offset="0"/>
+                            <GradientStop Color="#E8192C" Offset="0.3"/>
+                            <GradientStop Color="#E8192C" Offset="0.7"/>
+                            <GradientStop Color="Transparent" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <!-- Autore -->
+                <TextBlock x:Name="AuthorText"
+                           Text="by Christian Scarpa"
+                           Opacity="0"
+                           FontSize="26"
+                           FontWeight="Normal"
+                           FontFamily="Georgia"
+                           Foreground="#D4F5D4"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Loading bar in basso -->
+            <Border VerticalAlignment="Bottom" Margin="90,0,90,24"
+                    Height="5" CornerRadius="3"
+                    Background="White">
+                <Border x:Name="LoadingBar" CornerRadius="3"
+                        HorizontalAlignment="Left" Width="0"
+                        Background="#E8192C">
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="LoadingBar"
+                                                     Storyboard.TargetProperty="Width"
+                                                     From="0" To="520"
+                                                     Duration="0:0:3.0"
+                                                     BeginTime="0:0:0.3">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseInOut"/>
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+                </Border>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>

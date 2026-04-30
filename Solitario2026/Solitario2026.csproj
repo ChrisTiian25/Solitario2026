@@ -1,0 +1,131 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Images\10_1.png" />
+    <None Remove="Images\10_2.png" />
+    <None Remove="Images\10_3.png" />
+    <None Remove="Images\10_4.png" />
+    <None Remove="Images\11_1.png" />
+    <None Remove="Images\11_2.png" />
+    <None Remove="Images\11_3.png" />
+    <None Remove="Images\11_4.png" />
+    <None Remove="Images\12_1.png" />
+    <None Remove="Images\12_2.png" />
+    <None Remove="Images\12_3.png" />
+    <None Remove="Images\12_4.png" />
+    <None Remove="Images\13_1.png" />
+    <None Remove="Images\13_2.png" />
+    <None Remove="Images\13_3.png" />
+    <None Remove="Images\13_4.png" />
+    <None Remove="Images\1_1.png" />
+    <None Remove="Images\1_2.png" />
+    <None Remove="Images\1_3.png" />
+    <None Remove="Images\1_4.png" />
+    <None Remove="Images\2_1.png" />
+    <None Remove="Images\2_2.png" />
+    <None Remove="Images\2_3.png" />
+    <None Remove="Images\2_4.png" />
+    <None Remove="Images\3_1.png" />
+    <None Remove="Images\3_2.png" />
+    <None Remove="Images\3_3.png" />
+    <None Remove="Images\3_4.png" />
+    <None Remove="Images\4_1.png" />
+    <None Remove="Images\4_2.png" />
+    <None Remove="Images\4_3.png" />
+    <None Remove="Images\4_4.png" />
+    <None Remove="Images\5_1.png" />
+    <None Remove="Images\5_2.png" />
+    <None Remove="Images\5_3.png" />
+    <None Remove="Images\5_4.png" />
+    <None Remove="Images\6_1.png" />
+    <None Remove="Images\6_2.png" />
+    <None Remove="Images\6_3.png" />
+    <None Remove="Images\6_4.png" />
+    <None Remove="Images\7_1.png" />
+    <None Remove="Images\7_2.png" />
+    <None Remove="Images\7_3.png" />
+    <None Remove="Images\7_4.png" />
+    <None Remove="Images\8_1.png" />
+    <None Remove="Images\8_2.png" />
+    <None Remove="Images\8_3.png" />
+    <None Remove="Images\8_4.png" />
+    <None Remove="Images\9_1.png" />
+    <None Remove="Images\9_2.png" />
+    <None Remove="Images\9_3.png" />
+    <None Remove="Images\9_4.png" />
+    <None Remove="Images\b1fv.png" />
+    <None Remove="Images\b2fv.png" />
+    <None Remove="Images\victory_ace.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\10_1.png" />
+    <Resource Include="Images\10_2.png" />
+    <Resource Include="Images\10_3.png" />
+    <Resource Include="Images\10_4.png" />
+    <Resource Include="Images\11_1.png" />
+    <Resource Include="Images\11_2.png" />
+    <Resource Include="Images\11_3.png" />
+    <Resource Include="Images\11_4.png" />
+    <Resource Include="Images\12_1.png" />
+    <Resource Include="Images\12_2.png" />
+    <Resource Include="Images\12_3.png" />
+    <Resource Include="Images\12_4.png" />
+    <Resource Include="Images\13_1.png" />
+    <Resource Include="Images\13_2.png" />
+    <Resource Include="Images\13_3.png" />
+    <Resource Include="Images\13_4.png" />
+    <Resource Include="Images\1_1.png" />
+    <Resource Include="Images\1_2.png" />
+    <Resource Include="Images\1_3.png" />
+    <Resource Include="Images\1_4.png" />
+    <Resource Include="Images\2_1.png" />
+    <Resource Include="Images\2_2.png" />
+    <Resource Include="Images\2_3.png" />
+    <Resource Include="Images\2_4.png" />
+    <Resource Include="Images\3_1.png" />
+    <Resource Include="Images\3_2.png" />
+    <Resource Include="Images\3_3.png" />
+    <Resource Include="Images\3_4.png" />
+    <Resource Include="Images\4_1.png" />
+    <Resource Include="Images\4_2.png" />
+    <Resource Include="Images\4_3.png" />
+    <Resource Include="Images\4_4.png" />
+    <Resource Include="Images\5_1.png" />
+    <Resource Include="Images\5_2.png" />
+    <Resource Include="Images\5_3.png" />
+    <Resource Include="Images\5_4.png" />
+    <Resource Include="Images\6_1.png" />
+    <Resource Include="Images\6_2.png" />
+    <Resource Include="Images\6_3.png" />
+    <Resource Include="Images\6_4.png" />
+    <Resource Include="Images\7_1.png" />
+    <Resource Include="Images\7_2.png" />
+    <Resource Include="Images\7_3.png" />
+    <Resource Include="Images\7_4.png" />
+    <Resource Include="Images\8_1.png" />
+    <Resource Include="Images\8_2.png" />
+    <Resource Include="Images\8_3.png" />
+    <Resource Include="Images\8_4.png" />
+    <Resource Include="Images\9_1.png" />
+    <Resource Include="Images\9_2.png" />
+    <Resource Include="Images\9_3.png" />
+    <Resource Include="Images\9_4.png" />
+    <Resource Include="Images\b1fv.png" />
+    <Resource Include="Images\b2fv.png" />
+    <Resource Include="Images\victory_ace.png" />
+  </ItemGroup>
+
+</Project>
