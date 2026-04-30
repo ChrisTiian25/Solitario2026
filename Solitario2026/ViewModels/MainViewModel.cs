@@ -10,12 +10,10 @@ using System.Windows.Threading;
 
 namespace Solitario2026.ViewModels
 {
-    // ViewModel for the main window of Solitario 2026
     public class MainViewModel : INotifyPropertyChanged
     {
         private string title = "Solitario 2026";
 
-        // Gets or sets the window title
         public string Title
         {
             get => title;
@@ -33,7 +31,6 @@ namespace Solitario2026.ViewModels
         private GameSnapshot? _initialDealSnapshot;
 
         private bool _canUndo;
-        // True if an undo snapshot is available
         public bool CanUndo
         {
             get => _canUndo;
@@ -41,7 +38,6 @@ namespace Solitario2026.ViewModels
         }
 
         private bool _canAutoSolve;
-        // True if the auto-solve feature can be activated
         public bool CanAutoSolve
         {
             get => _canAutoSolve;
@@ -49,7 +45,6 @@ namespace Solitario2026.ViewModels
         }
 
         private bool _isAutoSolving;
-        // True while auto-solve is running
         public bool IsAutoSolving
         {
             get => _isAutoSolving;
@@ -57,7 +52,6 @@ namespace Solitario2026.ViewModels
         }
 
         private int _moveCount;
-        // Number of moves made in the current game
         public int MoveCount
         {
             get => _moveCount;
@@ -65,7 +59,6 @@ namespace Solitario2026.ViewModels
         }
 
         private string _elapsedTime = "0:00";
-        // Formatted elapsed time string
         public string ElapsedTime
         {
             get => _elapsedTime;
@@ -77,37 +70,16 @@ namespace Solitario2026.ViewModels
         private DateTime _gameStartTime;
         private bool _isGameTimerStarted;
 
-        // Gets the stock pile
         public ObservableCollection<Card> Stock { get; }
-
-        // Gets the waste pile
         public ObservableCollection<Card> Waste { get; }
-
-        // Gets the foundation piles
         public ObservableCollection<Card>[] Foundations { get; }
-
-        // Gets the tableau columns
         public ObservableCollection<Card>[] Tableaus { get; }
-
-        // Gets the command to draw a card
         public ICommand DrawCardCommand { get; }
-
-        // Gets the command to move a card to the foundation
         public ICommand MoveToFoundationCommand { get; }
-
-        // Gets the command to undo the last move
         public ICommand UndoCommand { get; }
-
-        // Gets the command to start a new game (new deck)
         public ICommand NewGameCommand { get; }
-
-        // Gets the command to restart the same deal from scratch
         public ICommand RestartGameCommand { get; }
-
-        // Gets the command to toggle the card back color
         public ICommand ToggleCardBackCommand { get; }
-
-        // Gets the command to start auto-solve
         public ICommand AutoSolveCommand { get; }
 
         public MainViewModel()
@@ -149,7 +121,6 @@ namespace Solitario2026.ViewModels
         public event PropertyChangedEventHandler? PropertyChanged;
         public event EventHandler? PlayerWon;
 
-        // Checks if a card can be moved onto a tableau column
         public bool CanMoveToTableau(Card card, ObservableCollection<Card> destinationColumn)
         {
             if (card == null || destinationColumn == null) return false;
@@ -166,7 +137,6 @@ namespace Solitario2026.ViewModels
             return (int)card.Valore == (int)topCard.Valore - 1;
         }
 
-        // Moves a card (or sequence) onto a tableau column if allowed
         public void MoveToTableau(Card draggedCard, ObservableCollection<Card> destinationColumn)
         {
             if (draggedCard == null || destinationColumn == null) return;
@@ -266,7 +236,6 @@ namespace Solitario2026.ViewModels
             UpdateAutoSolveState();
         }
 
-        // Internal move to foundation without saving snapshot (used by AutoSolve)
         private bool MoveToFoundationInternal(Card card)
         {
             if (card == null || !card.IsFaceUp) return false;
@@ -330,11 +299,6 @@ namespace Solitario2026.ViewModels
             _isGameTimerStarted = false;
         }
 
-        // ═══════════════════════════════════════════════
-        // AUTO-SOLVE
-        // ═══════════════════════════════════════════════
-
-        // Returns true if all cards are face-up (game is solvable automatically)
         private bool IsSolvable()
         {
             if (Stock.Count > 0) return false;
@@ -342,13 +306,11 @@ namespace Solitario2026.ViewModels
             return Tableaus.All(col => col.All(c => c.IsFaceUp));
         }
 
-        // Updates CanAutoSolve based on current game state
         private void UpdateAutoSolveState()
         {
             CanAutoSolve = !IsAutoSolving && IsSolvable();
         }
 
-        // Starts the auto-solve cascade
         private void StartAutoSolve()
         {
             if (!IsSolvable()) return;
@@ -359,27 +321,22 @@ namespace Solitario2026.ViewModels
             _autoSolveTimer.Start();
         }
 
-        // Called on each timer tick — moves one card to foundation
         private void AutoSolveStep(object? sender, EventArgs e)
         {
-            // Try Waste first
             if (Waste.Count > 0 && MoveToFoundationInternal(Waste[^1]))
                 return;
 
-            // Try top card of each tableau column
             foreach (var col in Tableaus)
             {
                 if (col.Count > 0 && MoveToFoundationInternal(col[^1]))
                     return;
             }
 
-            // No more moves possible — stop
             _autoSolveTimer.Stop();
             IsAutoSolving = false;
             UpdateAutoSolveState();
         }
 
-        // Proprietà bindabile per lo stato del retro
         public bool IsCardBackRed
         {
             get => CardBackProvider.IsRed;
@@ -390,11 +347,8 @@ namespace Solitario2026.ViewModels
                 OnPropertyChanged(nameof(CardBackMenuLabel));
             }
         }
-
         public string CardBackMenuLabel =>
             IsCardBackRed ? "Cambia Retro → Blu" : "Cambia Retro → Rosso";
-
-        // Saves a snapshot of the current game state for undo
         private void SaveSnapshot()
         {
             static List<(Seme, Valore, bool)> Snap(IEnumerable<Card> cards)
@@ -409,8 +363,6 @@ namespace Solitario2026.ViewModels
             };
             CanUndo = true;
         }
-
-        // Restores the game state from the last undo snapshot
         private void Undo()
         {
             if (_undoSnapshot == null) return;
@@ -418,8 +370,6 @@ namespace Solitario2026.ViewModels
             _undoSnapshot = null;
             CanUndo = false;
         }
-
-        // Restarts the current deal from the very beginning
         private void RestartGame()
         {
             _autoSolveTimer.Stop();
@@ -433,8 +383,6 @@ namespace Solitario2026.ViewModels
             CanUndo = false;
             UpdateAutoSolveState();
         }
-
-        // Applies a snapshot to the live collections
         private void RestoreSnapshot(GameSnapshot snap)
         {
             static void Restore(ObservableCollection<Card> col,
@@ -456,7 +404,6 @@ namespace Solitario2026.ViewModels
             for (int i = 0; i < Tableaus.Length; i++)
                 Restore(Tableaus[i], snap.Tableaus[i]);
         }
-
         private void CheckVictory()
         {
             int total = Foundations.Sum(f => f.Count);
@@ -468,7 +415,6 @@ namespace Solitario2026.ViewModels
                 PlayerWon?.Invoke(this, EventArgs.Empty);
             }
         }
-
         public void StartNewGame()
         {
             _autoSolveTimer.Stop();
@@ -478,15 +424,12 @@ namespace Solitario2026.ViewModels
             ElapsedTime = "0:00";
             _undoSnapshot = null;
             CanUndo = false;
-
             Stock.Clear();
             Waste.Clear();
             foreach (var foundation in Foundations) foundation.Clear();
             foreach (var tableau in Tableaus) tableau.Clear();
-
             var deck = new Deck();
             deck.Shuffle();
-
             int deckIndex = deck.Cards.Count - 1;
             for (int col = 0; col < Tableaus.Length; col++)
             {
@@ -497,17 +440,14 @@ namespace Solitario2026.ViewModels
                     deckIndex--;
                 }
             }
-
             while (deckIndex >= 0)
             {
                 deck.Cards[deckIndex].IsFaceUp = false;
                 Stock.Add(deck.Cards[deckIndex]);
                 deckIndex--;
             }
-
             static List<(Seme, Valore, bool)> Snap(IEnumerable<Card> cards)
                 => cards.Select(c => (c.Seme, c.Valore, c.IsFaceUp)).ToList();
-
             _initialDealSnapshot = new GameSnapshot
             {
                 Stock = Snap(Stock),
@@ -515,11 +455,8 @@ namespace Solitario2026.ViewModels
                 Foundations = Foundations.Select(f => Snap(f)).ToList(),
                 Tableaus = Tableaus.Select(t => Snap(t)).ToList(),
             };
-
             UpdateAutoSolveState();
         }
-
-        // Returns true if the suits are of alternate colors
         private bool HasAlternateColors(Seme suit1, Seme suit2)
         {
             bool isSuit1Red = suit1 == Seme.Cuori || suit1 == Seme.Quadri;
@@ -527,8 +464,6 @@ namespace Solitario2026.ViewModels
             return isSuit1Red != isSuit2Red;
         }
     }
-
-    // Immutable snapshot of the game state
     internal sealed class GameSnapshot
     {
         public List<(Seme Seme, Valore Valore, bool IsFaceUp)> Stock { get; init; } = [];
@@ -536,4 +471,3 @@ namespace Solitario2026.ViewModels
         public List<List<(Seme Seme, Valore Valore, bool IsFaceUp)>> Foundations { get; init; } = [];
         public List<List<(Seme Seme, Valore Valore, bool IsFaceUp)>> Tableaus { get; init; } = [];
     }
-}

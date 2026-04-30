@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Solitario2026.Models
+﻿namespace Solitario2026.Models
 {
-    // The suit of a playing card
     public enum Seme
     {
         Cuori,
@@ -12,8 +7,6 @@ namespace Solitario2026.Models
         Fiori,
         Picche
     }
-
-    // The value of a playing card
     public enum Valore
     {
         Asso = 1,

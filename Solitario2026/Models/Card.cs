@@ -6,14 +6,9 @@ namespace Solitario2026.Models
 {
     public class Card : INotifyPropertyChanged
     {
-        // The suit of the card
         public Seme Seme { get; }
-
-        // The value of the card
         public Valore Valore { get; }
-
         private bool isFaceUp;
-        // True if the card is face up
         public bool IsFaceUp
         {
             get => isFaceUp;
@@ -23,24 +18,17 @@ namespace Solitario2026.Models
                 {
                     isFaceUp = value;
                     OnPropertyChanged();
-                    OnPropertyChanged(nameof(ImagePath)); // ImagePath depends on IsFaceUp
+                    OnPropertyChanged(nameof(ImagePath));
                 }
             }
         }
-
-        // True if the card is red (hearts or diamonds)
         public bool IsRed => Seme == Seme.Cuori || Seme == Seme.Quadri;
-
-        // Path to the image representing the card
         public string ImagePath
         {
             get
             {
                 if (!IsFaceUp)
-                {
                     return CardBackProvider.IsRed ? "/Images/b2fv.png" : "/Images/b1fv.png";
-                }
-
                 int suitNumber = Seme switch
                 {
                     Seme.Cuori => 1,
@@ -49,29 +37,21 @@ namespace Solitario2026.Models
                     Seme.Picche => 4,
                     _ => 1
                 };
-
                 int valueNumber = (int)Valore;
                 return $"/Images/{valueNumber}_{suitNumber}.png";
             }
         }
-
         public Card(Seme seme, Valore valore)
         {
             Seme = seme;
             Valore = valore;
-            isFaceUp = false; // By default, cards are created face down
-
-            // Aggiorna ImagePath quando cambia il retro globale
+            isFaceUp = false;
             CardBackProvider.BackChanged += (s, e) => OnPropertyChanged(nameof(ImagePath));
         }
-
         public event PropertyChangedEventHandler? PropertyChanged;
-
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
-
-    // Provider globale per il retro carta, notifica tutti i bindings al cambio
     public static class CardBackProvider
     {
         private static bool _isRed = false;

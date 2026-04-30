@@ -3,7 +3,6 @@ using System.Windows.Input;
 
 namespace Solitario2026.ViewModels
 {
-    // A command that relays its functionality to delegates
     public class RelayCommand : ICommand
     {
         private readonly Action execute;
@@ -21,20 +20,17 @@ namespace Solitario2026.ViewModels
             remove { CommandManager.RequerySuggested -= value; }
         }
 
-        // Returns true if the command can execute
         public bool CanExecute(object? parameter)
         {
             return canExecute == null || canExecute();
         }
 
-        // Executes the command
         public void Execute(object? parameter)
         {
             execute();
         }
     }
 
-    // A generic command that relays its functionality to delegates
     public class RelayCommand<T> : ICommand
     {
         private readonly Action<T> execute;
@@ -52,13 +48,11 @@ namespace Solitario2026.ViewModels
             remove { CommandManager.RequerySuggested -= value; }
         }
 
-        // Returns true if the command can execute
         public bool CanExecute(object? parameter)
         {
             return canExecute == null || canExecute();
         }
 
-        // Executes the command
         public void Execute(object? parameter)
         {
             execute((T)parameter!);

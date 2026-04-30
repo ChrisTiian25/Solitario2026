@@ -1,11 +1,8 @@
 ﻿namespace Solitario2026.Models
 {
-    // Represents a deck of playing cards
     public class Deck
     {
-        // The list of cards in the deck
         public List<Card> Cards { get; }
-
         private readonly Random random = new Random();
 
         public Deck()
@@ -25,7 +22,6 @@
             }
         }
 
-        // Shuffles the deck using the Fisher-Yates algorithm
         public void Shuffle()
         {
             int n = Cards.Count;
