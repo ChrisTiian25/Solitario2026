@@ -471,3 +471,4 @@ namespace Solitario2026.ViewModels
         public List<List<(Seme Seme, Valore Valore, bool IsFaceUp)>> Foundations { get; init; } = [];
         public List<List<(Seme Seme, Valore Valore, bool IsFaceUp)>> Tableaus { get; init; } = [];
     }
+}
